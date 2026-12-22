@@ -1,3 +1,6 @@
+<p align="center">
+  <img src="zero-x-banner.svg" width="100%" alt="ZERO-X Cyber Banner"/>
+</p>
 <h1 align="center">>_ ZERO-X</h1>
 
 <p align="center">
