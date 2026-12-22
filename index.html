@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#03070b">
+<meta name="description" content="ZERO-X — observe silently, think critically, build relentlessly.">
+<title>ZERO-X // 0x-nulltrace</title>
+<style>
+:root{--cyan:#00f5ff;--green:#55ff9a;--ink:#03070b;--muted:#8aa5ad}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--ink);color:#e8fbff;font-family:Consolas,Monaco,"Courier New",monospace;overflow-x:hidden}
+#matrix{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.42}
+.scanlines{position:fixed;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0px,rgba(0,245,255,.025) 1px,transparent 3px,transparent 5px);mix-blend-mode:screen}
+body:after{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 15%,rgba(0,0,0,.78) 100%)}
+main{position:relative;z-index:2;width:min(1000px,92vw);margin:0 auto;padding:38px 0 30px}
+.topbar{display:flex;justify-content:space-between;gap:16px;align-items:center;border-bottom:1px solid rgba(0,245,255,.3);padding:0 0 15px;color:var(--muted);font-size:12px;letter-spacing:2px}
+.status{color:var(--green)}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);margin-right:8px;animation:pulse 1.4s infinite}
+.hero{text-align:center;padding:clamp(65px,12vh,120px) 12px 55px}
+.kicker{color:var(--green);font-size:12px;letter-spacing:4px;margin-bottom:18px}
+h1{font-size:clamp(58px,12vw,116px);line-height:.95;letter-spacing:clamp(3px,1vw,12px);margin:0;color:#eaffff;text-shadow:0 0 8px var(--cyan),0 0 28px rgba(0,245,255,.55);animation:flicker 7s infinite}
+.subtitle{color:var(--cyan);font-size:clamp(12px,2vw,16px);letter-spacing:3px;margin-top:22px}
+.tagline{color:#b2cbd0;font-size:14px;line-height:1.8;margin:17px auto 0;max-width:600px}
+.terminal{max-width:760px;margin:0 auto;background:rgba(2,10,15,.82);border:1px solid rgba(0,245,255,.42);box-shadow:0 0 35px rgba(0,245,255,.09),inset 0 0 28px rgba(0,245,255,.035);backdrop-filter:blur(7px)}
+.termhead{padding:12px 16px;border-bottom:1px solid rgba(0,245,255,.25);display:flex;justify-content:space-between;color:var(--muted);font-size:11px;letter-spacing:1px}
+.traffic{display:flex;gap:6px}.traffic i{width:8px;height:8px;border-radius:50%;background:#34515a}.traffic i:first-child{background:#ff5f57}.traffic i:nth-child(2){background:#febc2e}.traffic i:nth-child(3){background:#28c840}
+.content{padding:24px clamp(16px,4vw,34px) 28px;font-size:14px;line-height:1.9}
+.prompt{color:var(--green)}.cyan{color:var(--cyan)}.dim{color:var(--muted)}
+.section{margin-top:24px;padding-top:17px;border-top:1px dashed rgba(0,245,255,.2)}
+.section-title{color:var(--cyan);letter-spacing:2px;font-size:12px;margin-bottom:9px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin-top:12px}
+.tile{border:1px solid rgba(0,245,255,.2);background:rgba(0,245,255,.035);padding:10px 12px;color:#c7e5e9;transition:.25s}
+.tile:hover{border-color:var(--cyan);box-shadow:0 0 15px rgba(0,245,255,.16);transform:translateY(-2px)}
+.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:26px}
+a.btn{color:var(--cyan);text-decoration:none;border:1px solid rgba(0,245,255,.55);padding:11px 18px;font-size:12px;letter-spacing:1px;transition:.2s}
+a.btn:hover{background:rgba(0,245,255,.12);box-shadow:0 0 18px rgba(0,245,255,.2)}
+footer{text-align:center;color:#66818a;font-size:11px;letter-spacing:2px;padding:28px 0 8px}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--green);vertical-align:middle;margin-left:5px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}@keyframes pulse{50%{opacity:.35;box-shadow:0 0 3px var(--green)}}@keyframes flicker{0%,96%,100%{opacity:1}97%{opacity:.78}98%{opacity:.96}99%{opacity:.82}}
+@media(max-width:520px){main{padding-top:22px}.topbar{font-size:9px;letter-spacing:1px}.content{font-size:12px}.hero{padding-top:70px}.subtitle{letter-spacing:1.5px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}#matrix{display:none}}
+</style>
+</head>
+<body>
+<canvas id="matrix" aria-hidden="true"></canvas><div class="scanlines"></div>
+<main>
+  <div class="topbar"><span>ZERO-X // DIGITAL PRESENCE</span><span class="status"><i class="dot"></i>SYSTEM ONLINE</span></div>
+  <header class="hero">
+    <div class="kicker">[ ACCESS GRANTED ]</div>
+    <h1>ZERO-X</h1>
+    <div class="subtitle">IDENTITY: 0x-nulltrace</div>
+    <p class="tagline">Observe silently. Think critically. Build relentlessly.<br>Not everything needs a name. Not every system reveals its secrets.</p>
+  </header>
+  <section class="terminal">
+    <div class="termhead"><span class="traffic"><i></i><i></i><i></i></span><span>root@zero-x:~</span><span>SESSION: ENCRYPTED</span></div>
+    <div class="content">
+      <div><span class="prompt">root@zero-x:~$</span> <span class="cyan">whoami</span></div>
+      <div> A curious mind exploring the digital frontier.<br><span class="dim">[+] Status: Continuously evolving</span><br><span class="dim">[+] Directive: Explore the unknown</span><br><span class="dim">[+] Protocol: Learn. Build. Improve.</span></div>
+      <div class="section">
+        <div class="section-title">01 // AREAS OF INTEREST</div>
+        <div class="grid"><div class="tile">⌁ Cybersecurity</div><div class="tile">⌁ Ethical Hacking</div><div class="tile">⌁ Artificial Intelligence</div><div class="tile">⌁ Data Science</div><div class="tile">⌁ Programming</div><div class="tile">⌁ Digital Privacy</div></div>
+      </div>
+      <div class="section">
+        <div class="section-title">02 // ACTIVE PROTOCOLS</div>
+        <div><span class="prompt">[ RUNNING ]</span> Strengthening programming fundamentals</div>
+        <div><span class="prompt">[ RUNNING ]</span> Exploring security concepts responsibly</div>
+        <div><span class="prompt">[ RUNNING ]</span> Building, testing, and learning</div>
+      </div>
+      <div class="section">
+        <div class="section-title">03 // CORE DIRECTIVES</div>
+        <div>Think beyond the obvious.</div><div>Question what appears certain.</div><div>Use technology with responsibility.</div>
+      </div>
+      <div class="section">
+        <span class="prompt">root@zero-x:~$</span> <span class="cyan">echo "Knowledge is the real exploit."</span><br>
+        <span class="dim">Knowledge without curiosity is incomplete. Technology without responsibility is dangerous.</span><span class="cursor"></span>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://github.com/0x-nulltrace" target="_blank" rel="noopener noreferrer">[ GITHUB PROFILE ]</a>
+        <a class="btn" href="https://github.com/0x-nulltrace/0x-nulltrace" target="_blank" rel="noopener noreferrer">[ SOURCE REPOSITORY ]</a>
+      </div>
+    </div>
+  </section>
+  <footer>ZERO-X // 0x-nulltrace &nbsp;·&nbsp; END OF TRANSMISSION</footer>
+</main>
+<script>
+(() => {
+ const canvas=document.getElementById('matrix'),ctx=canvas.getContext('2d');
+ const chars='01アイウエオカキクケコサシスセソタチツテト<>/{}[]#$%';
+ let width,height,columns,drops,fontSize=15;
+ function resize(){const dpr=Math.min(window.devicePixelRatio||1,2);width=window.innerWidth;height=window.innerHeight;canvas.width=width*dpr;canvas.height=height*dpr;canvas.style.width=width+'px';canvas.style.height=height+'px';ctx.setTransform(dpr,0,0,dpr,0,0);fontSize=width<600?13:15;columns=Math.ceil(width/fontSize);drops=Array.from({length:columns},()=>Math.random()*-height/fontSize)}
+ function draw(){ctx.fillStyle='rgba(3,7,11,0.085)';ctx.fillRect(0,0,width,height);ctx.font=fontSize+'px monospace';for(let i=0;i<drops.length;i++){const ch=chars[Math.floor(Math.random()*chars.length)];const y=drops[i]*fontSize;ctx.fillStyle=Math.random()>.985?'#d9ffff':'#00dcae';ctx.globalAlpha=Math.random()*.55+.18;ctx.fillText(ch,i*fontSize,y);ctx.globalAlpha=1;if(y>height&&Math.random()>.975)drops[i]=0;drops[i]+=.55+Math.random()*.65}requestAnimationFrame(draw)}
+ window.addEventListener('resize',resize);resize();draw();
+})();
+</script>
+</body>
+</html>
