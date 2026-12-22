@@ -1,4 +1,7 @@
 <p align="center">
+  <img src="zero-x-animated-banner.gif" width="100%" alt="ZERO-X Animated Banner"/>
+</p>
+<p align="center">
   <img src="zero-x-banner.svg" width="100%" alt="ZERO-X Cyber Banner"/>
 </p>
 <h1 align="center">>_ ZERO-X</h1>
