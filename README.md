@@ -72,25 +72,26 @@ root@zero-x:~$ ./about.sh
 
 ---
 
+
 ### `03 // TECH.ARSENAL`
 
 <div align="center">
 
-**LANGUAGES**
+**LANGUAGES & WEB TECHNOLOGIES**
 
-<img src="https://skillicons.dev/icons?i=python,c&theme=dark" />
+<img src="https://skillicons.dev/icons?i=python,c,js,html,css&theme=dark" />
 
 **DEVELOPMENT ENVIRONMENT**
 
-<img src="https://skillicons.dev/icons?i=git,github,vscode&theme=dark" />
+<img src="https://skillicons.dev/icons?i=git,github,vscode,nodejs&theme=dark" />
 
 **EXPLORATION DOMAINS**
 
-![Cybersecurity](https://img.shields.io/badge/CYBERSECURITY-0a0a0a?style=flat-square&logo=kalilinux&logoColor=ff003c)
-![Ethical Hacking](https://img.shields.io/badge/ETHICAL_HACKING-0a0a0a?style=flat-square&logo=hackthebox&logoColor=ff003c)
-![Artificial Intelligence](https://img.shields.io/badge/ARTIFICIAL_INTELLIGENCE-0a0a0a?style=flat-square&logo=openai&logoColor=ff003c)
-![Data Science](https://img.shields.io/badge/DATA_SCIENCE-0a0a0a?style=flat-square&logo=pandas&logoColor=ff003c)
-![Privacy](https://img.shields.io/badge/DIGITAL_PRIVACY-0a0a0a?style=flat-square&logo=torbrowser&logoColor=ff003c)
+![Cybersecurity](https://img.shields.io/badge/CYBERSECURITY-0a0a0a?style=for-the-badge&logo=kalilinux&logoColor=ff003c)
+![Ethical Hacking](https://img.shields.io/badge/ETHICAL_HACKING-0a0a0a?style=for-the-badge&logo=hackthebox&logoColor=ff003c)
+![AI](https://img.shields.io/badge/ARTIFICIAL_INTELLIGENCE-0a0a0a?style=for-the-badge&logo=openai&logoColor=ff003c)
+![Systems](https://img.shields.io/badge/SYSTEMS_&_NETWORKING-0a0a0a?style=for-the-badge&logo=linux&logoColor=ff003c)
+![Privacy](https://img.shields.io/badge/DIGITAL_PRIVACY-0a0a0a?style=for-the-badge&logo=torbrowser&logoColor=ff003c)
 
 </div>
 
